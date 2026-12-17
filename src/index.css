@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mules-lime: #B5DB25;
+    --mules-electric: #C9ED36;
+    --mules-black: #101113;
+    --mules-charcoal: #191C1F;
+    --mules-silver: #B7BEC5;
+    --mules-steel: #D1D6DA;
+    --mules-grey: #838B94;
+    --mules-ice: #EDF0F2;
+    --mules-cool: #F6F7F7;
+    --mules-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #101113;
+    color: #101113;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Borderless Luxury CTA with Animated Underline */
+.mules-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mules-cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mules-cta:hover::after,
+.mules-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.mules-cta svg {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mules-cta:hover svg,
+.mules-cta:focus-visible svg {
+  transform: translateX(5px);
+}
+
+/* Nav link clean underline */
+.mules-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.5rem;
+}
+
+.mules-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.25rem;
+  width: 100%;
+  height: 2px;
+  background-color: #B5DB25;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mules-nav-link:hover::after,
+.mules-nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* Ambient architectural shimmer */
+@keyframes subtleSheen {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.35;
+  }
+}
+
+.animate-sheen {
+  animation: subtleSheen 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheen {
+    animation: none;
+  }
+  .mules-cta::after,
+  .mules-cta svg,
+  .mules-nav-link::after {
+    transition: none;
+  }
+}
